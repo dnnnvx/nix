@@ -4,7 +4,15 @@ let
   json = pkgs.formats.json { }; # JSON is valid YAML, and avoids the `%YAML` header kubectl chokes on
 in
 {
-  home.packages = [ pkgs.kubectl ];
+  # kubectl finds plugins as `kubectl-<name>` on PATH, so no krew needed
+  home.packages = with pkgs; [
+    kubectl
+    kubectl-ktop # also ships plain `ktop`
+    kubectl-linstor
+    kubectl-tree
+    kor
+    popeye
+  ];
 
   # kubectl user preferences, see https://kubernetes.io/docs/reference/kubectl/kuberc/
   home.file.".kube/kuberc".source = json.generate "kuberc" {
