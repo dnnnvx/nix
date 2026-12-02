@@ -15,7 +15,9 @@ in
     baseIndex = 1;
     escapeTime = 0;
     aggressiveResize = true;
-    mouse = false;
+    # off makes Ghostty turn wheel/touchpad scroll into Up/Down keys (alternate-screen
+    # scrolling), which pages through shell history; on scrolls tmux's own scrollback
+    mouse = true;
     extraConfig = ''
       bind-key u last-window
       bind-key e send-prefix
