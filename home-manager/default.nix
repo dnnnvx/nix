@@ -63,6 +63,7 @@ in
     nixos-rebuild # fallback for deploying a Pi by hand
     podman # run `podman machine init && podman machine start` once to create the VM
     radicle-node # rad, git-remote-rad and the local node; insecure-permitted in flake.nix
+    nono # sandbox for agents and commands (Seatbelt on macOS)
     inputs.pi.packages.${system}.default
     inputs.codebase-memory-mcp.packages.${system}.default
   ];
