@@ -95,11 +95,14 @@ in
         enable = true;
         mockDevIcons = true;
       };
+      # Edit the filesystem as a buffer: rename/delete/move lines, then `=` to review and apply
+      mini-files.enable = true;
+      mini-ai.enable = true; # extra text objects: a( q (quotes) f (call) a (argument), plus n/l for next/last
+      mini-surround.enable = true; # sa/sd/sr add, delete, replace surroundings
 
       which-key.enable = true; # shows available keys after <leader>
       lualine.enable = true;
       gitsigns.enable = true;
-      tmux-navigator.enable = true; # C-h/j/k/l move across nvim splits and tmux panes
 
       treesitter = {
         enable = true;
@@ -178,7 +181,12 @@ in
         (lua "<leader>fg" "Snacks.picker.grep()" "Grep project")
         (lua "<leader>fb" "Snacks.picker.buffers()" "Open buffers")
         (lua "<leader>fr" "Snacks.picker.recent()" "Recent files")
-        (lua "<leader>e" "Snacks.explorer()" "File tree sidebar")
+        # The current file if it exists on disk, else cwd (new or unnamed buffers)
+        (lua "<leader>e"
+          "local p = vim.api.nvim_buf_get_name(0); MiniFiles.open(vim.uv.fs_stat(p) and p or nil)"
+          "File explorer"
+        )
+        (lua "<leader>t" "Snacks.explorer()" "File tree sidebar")
         (lua "<leader>gg" "Snacks.lazygit()" "Lazygit")
         (lua "<leader>gd" "Snacks.picker.git_diff()" "Git diff hunks")
         (lua "<leader>n" "vim.wo.relativenumber = not vim.wo.relativenumber" "Toggle relative numbers")
