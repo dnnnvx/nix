@@ -6,7 +6,7 @@ in
   programs.tmux = {
     enable = true;
     keyMode = "vi";
-    prefix = "C-u";
+    prefix = "C-Space";
     terminal = "tmux-256color";
     historyLimit = 20000;
     baseIndex = 1;
