@@ -30,10 +30,9 @@ in
       set -s extended-keys on
       set -as terminal-features 'xterm*:extkeys'
 
-      bind h select-pane -L
       bind j select-pane -D
       bind k select-pane -U
-      bind l select-pane -R
+      # prefix h/l switch workspaces (tmux-agents.nix)
       bind r source-file ~/.config/tmux/tmux.conf
 
       bind C-j resize-pane -D 3
@@ -58,9 +57,9 @@ in
       setw -g window-status-current-style 'bg=${p.selection}'
       # git branch of the workspace folder (● = uncommitted changes), refreshed every 5s
       set -g status-interval 5
-      set -g status-right '#(~/.config/tmux/bin/tmux-agent git "#{session_path}")#[default] #[bg=${p.selection},fg=${p.blue},bold] %d/%m #[default] #[bg=${p.selection},fg=${p.cyan},bold] %H:%M:%S '
-      set -g status-right-length 80
-      # status-left and window formats live in tmux-agents.nix (workspaces + Claude markers)
+      set -g status-right '#{E:@ws-list}#[default]#(~/.config/tmux/bin/tmux-agent git "#{session_path}")#[default] #[bg=${p.selection},fg=${p.blue},bold] %d/%m #[default] #[bg=${p.selection},fg=${p.cyan},bold] %H:%M:%S '
+      set -g status-right-length 160
+      # @ws-list (workspaces) and window formats live in tmux-agents.nix (Claude markers)
     '';
   };
 }

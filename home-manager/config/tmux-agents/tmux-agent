@@ -6,6 +6,7 @@
 #   tmux-agent ide [dir]                          same, but a new workspace gets tabs nvim | claude | term
 #   tmux-agent pick                               fzf over zoxide's folders, then ide (M-o popup)
 #   tmux-agent scratch [workspace]                per-workspace floating terminal (M-s popup)
+#   tmux-agent session next|prev                 switch workspace in status-bar order, skipping hidden ones
 #   tmux-agent git [dir]                          branch + dirty marker for the status bar
 #   tmux-agent state working|waiting|done|clear   called from Claude Code hooks
 #   tmux-agent demo                               fake agent in a background tab, to test the markers
@@ -163,13 +164,30 @@ cmd_demo() {
   echo "  grey (working, 5s) -> red (waiting, 10s) -> grey -> green (done)"
 }
 
+# switch-client -n/-p go by name and stop on hidden _scratch-* sessions; this
+# follows the status bar instead: creation order (session id), _* skipped, wraps.
+cmd_session() {   # $1 = next|prev
+  case ${1:-} in
+    next) order=-n ;;
+    prev) order=-rn ;;
+    *) die "session: next|prev" ;;
+  esac
+  cur=$(tmux display -p '#{session_id}')
+  target=$(tmux list-sessions -F '#{session_id} #{session_name}' |
+    awk '$2 !~ /^_/ { print substr($1, 2) }' | sort $order |
+    awk -v cur="${cur#?}" 'NR == 1 { first = $1 } hit { print; done = 1; exit } $1 == cur { hit = 1 }
+      END { if (!done) print first }')
+  [ -n "$target" ] && tmux switch-client -t "\$$target"
+}
+
 case ${1:-} in
   open)  shift; cmd_open plain "$@" ;;
   ide)   shift; cmd_open ide "$@" ;;
   pick)  cmd_pick ;;
   scratch) shift; cmd_scratch "$@" ;;
+  session) shift; cmd_session "$@" ;;
   git)   shift; cmd_git "$@" ;;
   state) shift; cmd_state "$@" ;;
   demo)  cmd_demo ;;
-  *) sed -n '5,12p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+  *) sed -n '5,13p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac
