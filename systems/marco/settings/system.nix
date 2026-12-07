@@ -49,6 +49,30 @@
     CustomUserPreferences = {
       "com.apple.symbolichotkeys" = {
         AppleSymbolicHotKeys = {
+          # 60: ctrl + space (previous input source), frees it for the tmux prefix
+          "60" = {
+            enabled = false;
+            value = {
+              parameter = [
+                32
+                49
+                262144
+              ];
+              type = "standard";
+            };
+          };
+          # 61: ctrl + alt + space (next input source)
+          "61" = {
+            enabled = false;
+            value = {
+              parameter = [
+                32
+                49
+                786432
+              ];
+              type = "standard";
+            };
+          };
           # 64: cmd + space
           "64" = {
             enabled = false;
