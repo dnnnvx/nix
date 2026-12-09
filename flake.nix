@@ -27,7 +27,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Code-graph MCP server, trialled in infra via its .mcp.json; pinned to a tag
+    # Code-graph MCP server for Claude Code (home-manager/programs/codebase-memory.nix); pinned to a tag
     codebase-memory-mcp = {
       url = "github:DeusData/codebase-memory-mcp/v0.12.1";
       inputs.nixpkgs.follows = "nixpkgs";
