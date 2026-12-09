@@ -43,6 +43,8 @@ in
       connection = {
         id = "home";
         type = "wifi";
+        # 0 = retry forever. The default (4 tries) leaves a headless Pi offline after a long router outage
+        autoconnect-retries = 0;
       };
       wifi = {
         mode = "infrastructure";
