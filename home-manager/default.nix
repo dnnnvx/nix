@@ -8,6 +8,7 @@ in
 
   imports = [
     ./programs/agents.nix
+    ./programs/codebase-memory.nix
     ./programs/ghostty.nix
     ./programs/git.nix
     ./programs/helix.nix
@@ -65,7 +66,6 @@ in
     radicle-node # rad, git-remote-rad and the local node; insecure-permitted in flake.nix
     nono # sandbox for agents and commands (Seatbelt on macOS)
     inputs.pi.packages.${system}.default
-    inputs.codebase-memory-mcp.packages.${system}.default
   ];
 
   programs.fzf = {
