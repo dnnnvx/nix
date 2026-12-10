@@ -23,6 +23,11 @@
         name = "SableClient/sable";
         trusted = true;
       }
+      {
+        name = "jundot/omlx";
+        clone_target = "https://github.com/jundot/omlx";
+        trusted = true;
+      }
     ];
 
     casks = [
@@ -33,6 +38,10 @@
 
     brews = [
       "kubectl-radar"
+      {
+        name = "jundot/omlx/omlx";
+        args = [ "with-custom-kernel" ]; # needs full Xcode
+      }
     ];
   };
 }
