@@ -3,6 +3,7 @@
 # waiting on you, done, or working. Pieces:
 #   ../config/tmux-agents/tmux.conf          appended after tmux.nix's extraConfig
 #   ../config/tmux-agents/tmux-agent         helper script (workspaces + hook target)
+#   ../config/tmux-agents/tmux-cheatsheet    prefix-? popup listing every key with a note
 #   ../config/tmux-agents/claude-hooks.json  merged into ~/.claude/settings.json on activation
 { lib, pkgs, ... }:
 let
@@ -18,6 +19,11 @@ in
 
   home.file.".config/tmux/bin/tmux-agent" = {
     text = withPalette "${dir}/tmux-agent";
+    executable = true;
+  };
+
+  home.file.".config/tmux/bin/tmux-cheatsheet" = {
+    text = withPalette "${dir}/tmux-cheatsheet";
     executable = true;
   };
 

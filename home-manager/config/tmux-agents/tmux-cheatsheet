@@ -1,0 +1,91 @@
+#!/bin/sh
+# tmux-cheatsheet: every key binding that has a note (bind -N), grouped by
+# section and flowed into columns; opened in a popup on prefix-?.
+#   A note "Section: label" puts the key in that section; tmux's stock notes
+#   are sorted by keywords. Keys sharing a note share a row.
+
+set -u
+
+tab=$(printf '\t')
+cols=$(tput cols 2>/dev/null || echo 120)
+
+tmux list-keys -F "#{key_table}${tab}#{key_string}${tab}#{key_note}" |
+awk -F "$tab" -v width="$cols" -v prefix="$(tmux show -gv prefix)" \
+  -v c_head='{{blue}}' -v c_key='{{yellow-bright}}' -v c_text='{{fg}}' -v c_rule='{{border}}' -v c_dim='{{fg-muted}}' '
+function rgb(hex) { return sprintf("\033[38;2;%d;%d;%dm", h2d(substr(hex,2,2)), h2d(substr(hex,4,2)), h2d(substr(hex,6,2))) }
+function h2d(s,   i, n) { n = 0; for (i = 1; i <= 2; i++) n = n * 16 + index("0123456789abcdef", tolower(substr(s, i, 1))) - 1; return n }
+function stock(note) {
+  if (note ~ /layout/) return "Layout"
+  if (note ~ /paste|copy/) return "Copy"
+  if (note ~ /session|client/) return "Sessions"
+  if (note ~ /pane/) return "Panes"
+  if (note ~ /window/) return "Windows"
+  return "Misc"
+}
+$3 == "" || ($1 != "prefix" && $1 != "root" && $1 != "copy-mode-vi") { next }
+{
+  note = $3
+  if (match(note, /^[A-Z][A-Za-z ]*: /)) {
+    sec = substr(note, 1, RLENGTH - 2); label = substr(note, RLENGTH + 1)
+  } else {
+    label = tolower(substr(note, 1, 1)) substr(note, 2)
+    sec = stock(label)
+    # stock prefix 0..9 each have their own note; one row reads better
+    if (label ~ /^select window [0-9]$/) label = "select window 0-9"
+  }
+  if ($1 == "root" && sec != "Mouse") sec = sec " (no prefix)"
+  if (!(sec in seen)) { seen[sec] = 1; secs[++nsec] = sec }
+  id = sec SUBSEP label
+  if (!(id in keys)) { order[sec, ++nrow[sec]] = label; keys[id] = $2; nk[id] = 1 }
+  else { keys[id] = keys[id] " " $2; nk[id]++; last[id] = $2 }
+  w = (nk[id] > 3) ? index(keys[id], " ") + 1 + length($2) : length(keys[id])
+  if (w > kw[sec]) kw[sec] = w
+}
+END {
+  # fixed reading order; a section not listed here still shows, at the end
+  n = split("Sessions,Windows,Panes,Layout,Copy,Misc,Windows (no prefix),Popups (no prefix),Sessions (no prefix),Panes (no prefix),Misc (no prefix),Mouse,Copy mode", want, ",")
+  for (i = 1; i <= n; i++) if (want[i] in seen) { out[++nout] = want[i]; done[want[i]] = 1 }
+  for (i = 1; i <= nsec; i++) if (!(secs[i] in done)) out[++nout] = secs[i]
+
+  ncol = int(width / 46); if (ncol < 1) ncol = 1
+  colw = int(width / ncol)
+  total = 0
+  for (i = 1; i <= nout; i++) total += nrow[out[i]] + 2
+  target = int((total + ncol - 1) / ncol)
+
+  # whole sections flow top to bottom, then into the next column
+  c = 1; h[1] = 0
+  for (i = 1; i <= nout; i++) {
+    s = out[i]; size = nrow[s] + 2
+    # a section goes to the next column unless at least half of it fits here
+    if (h[c] > 0 && h[c] + size / 2 > target && c < ncol) { c++; h[c] = 0 }
+    line[c, ++h[c]] = "H" s
+    for (r = 1; r <= nrow[s]; r++) line[c, ++h[c]] = "R" s SUBSEP order[s, r]
+    line[c, ++h[c]] = ""
+  }
+  rows = 0; for (k = 1; k <= c; k++) if (h[k] > rows) rows = h[k]
+
+  reset = "\033[0m"
+  printf " %sprefix%s %s%s%s   %sq quit  / search%s\n\n", rgb(c_dim), reset, rgb(c_key), prefix, reset, rgb(c_dim), reset
+  for (r = 1; r <= rows; r++) {
+    buf = ""
+    for (k = 1; k <= c; k++) buf = buf cell(line[k, r])
+    print buf
+  }
+}
+# pads by visible width: the colour escapes are added after measuring
+function cell(x,   s, label, id, k, t, rule, i, room, p, keyw) {
+  if (x == "") return sprintf("%-" colw "s", "")
+  if (substr(x, 1, 1) == "H") {
+    t = toupper(substr(x, 2))
+    rule = ""; for (i = length(t) + 3; i < colw - 1; i++) rule = rule "─"
+    return " " rgb(c_head) "\033[1m" t reset " " rgb(c_rule) rule reset " "
+  }
+  split(substr(x, 2), p, SUBSEP); s = p[1]; label = p[2]; id = s SUBSEP label
+  k = (nk[id] > 3) ? substr(keys[id], 1, index(keys[id], " ") - 1) ".." last[id] : keys[id]
+  keyw = (kw[s] < 10) ? 10 : kw[s]
+  room = colw - keyw - 4
+  if (length(label) > room) label = substr(label, 1, room - 1) "~"
+  return sprintf(" %s%" keyw "s%s  %s%-" room "s%s ", rgb(c_key), k, reset, rgb(c_text), label, reset)
+}
+' | less -RS
