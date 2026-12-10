@@ -3,6 +3,7 @@
 # section and flowed into columns; opened in a popup on prefix-?.
 #   A note "Section: label" puts the key in that section; tmux's stock notes
 #   are sorted by keywords. Keys sharing a note share a row.
+#   less only reads the wheel when --mouse makes it ask the terminal for mouse events.
 
 set -u
 
@@ -88,4 +89,4 @@ function cell(x,   s, label, id, k, t, rule, i, room, p, keyw) {
   if (length(label) > room) label = substr(label, 1, room - 1) "~"
   return sprintf(" %s%" keyw "s%s  %s%-" room "s%s ", rgb(c_key), k, reset, rgb(c_text), label, reset)
 }
-' | less -RS
+' | less -RS --mouse --wheel-lines=3
