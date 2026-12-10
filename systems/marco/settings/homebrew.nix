@@ -34,6 +34,7 @@
       "claude-code@latest"
       "asyar"
       "sable"
+      "ungoogled-chromium"
     ];
 
     brews = [
