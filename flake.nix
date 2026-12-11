@@ -29,7 +29,7 @@
 
     # Code-graph MCP server for Claude Code (home-manager/programs/codebase-memory.nix); pinned to a tag
     codebase-memory-mcp = {
-      url = "github:DeusData/codebase-memory-mcp/v0.12.1";
+      url = "github:DeusData/codebase-memory-mcp/v0.13.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

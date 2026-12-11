@@ -24,16 +24,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1792186688,
-        "narHash": "sha256-qmLm6jALuPUh6+gSEmWzECWL7AC8HOHAbUHDpYOJlbs=",
+        "lastModified": 1796836068,
+        "narHash": "sha256-6CSD2sSnqUklUjlt4/u3oY30Dlm+H9P3w+xPY7FIiZQ=",
         "owner": "DeusData",
         "repo": "codebase-memory-mcp",
-        "rev": "a7158ac2f48ca646b4527341b76f930f2aeff87e",
+        "rev": "297cc707df4ec53f54e3abfe4e73713f545602a4",
         "type": "github"
       },
       "original": {
         "owner": "DeusData",
-        "ref": "v0.12.1",
+        "ref": "v0.13.0",
         "repo": "codebase-memory-mcp",
         "type": "github"
       }
