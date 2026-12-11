@@ -54,7 +54,10 @@ in
     nerd-fonts.monaspace
     yazi
     git-extras
+    just # repo tasks, e.g. `just outdated` here
+    nvd # diff two system builds by package version
     lazygit
+    inputs.lfk.packages.${system}.default # kubernetes TUI, also <leader>k in nvim; pinned in flake.nix
     rustup
     kubie
     sops # edit encrypted secrets, e.g. systems/rpi/secrets.yaml

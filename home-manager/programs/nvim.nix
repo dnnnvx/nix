@@ -189,6 +189,7 @@ in
         (lua "<leader>t" "Snacks.explorer()" "File tree sidebar")
         (lua "<leader>gg" "Snacks.lazygit()" "Lazygit")
         (lua "<leader>gd" "Snacks.picker.git_diff()" "Git diff hunks")
+        (lua "<leader>k" "Snacks.terminal('lfk', { win = { position = 'float', width = 0.9, height = 0.9, border = 'rounded' } })" "Kubernetes (lfk)")
         (lua "<leader>?" "Snacks.win({ file = '${../config/nvim/cheatsheet.md}', width = 0.7, height = 0.85, border = 'rounded', bo = { modifiable = false }, wo = { conceallevel = 0, wrap = false } })" "Cheatsheet")
         (lua "<leader>n" "vim.wo.relativenumber = not vim.wo.relativenumber" "Toggle relative numbers")
         {

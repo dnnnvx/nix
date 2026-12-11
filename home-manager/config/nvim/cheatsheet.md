@@ -146,6 +146,12 @@ In a picker: type to filter, `C-n` / `C-p` move, `Enter` open, `Esc` close.
 | `<leader>gg` | lazygit        |
 | `<leader>gd` | git diff hunks |
 
+## Kubernetes
+
+| Keys        | Does             |
+| ----------- | ---------------- |
+| `<leader>k` | lfk (k8s TUI)    |
+
 ## Claude Code
 
 Run `/ide` in Claude first.

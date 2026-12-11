@@ -33,6 +33,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Kubernetes TUI (<leader>k in nvim); nixpkgs lags upstream, so pinned to a tag
+    lfk = {
+      url = "github:janosmiko/lfk/v0.19.24";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Stable, so `nix flake update nixpkgs` on the Mac doesn't redeploy the Pi
     nixpkgs-rpi.url = "github:NixOS/nixpkgs/nixos-26.05";
     sops-nix = {

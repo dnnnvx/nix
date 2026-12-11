@@ -29,6 +29,7 @@ darwin-rebuild build --flake ~/.config/nix
 # Update
 nix flake update                # all inputs
 nix flake update home-manager   # one input
+just outdated                   # list updates (flake, tag pins, brew); changes nothing
 
 # Roll back
 darwin-rebuild --list-generations
