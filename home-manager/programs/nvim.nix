@@ -221,6 +221,27 @@ in
           key = "<Esc>";
           action = "<cmd>nohlsearch<cr>";
         }
+        # Built-in multicursor (:h multicursor), VS Code style: drop a cursor here, then move on.
+        # `1Q` forces "add" (plain Q toggles, so revisiting a spot would remove its cursor).
+        # Option-arrows, not Cmd/Ctrl: tmux can't forward Cmd, macOS keeps Ctrl-arrows for Spaces.
+        {
+          mode = "n";
+          key = "<M-Up>";
+          action = "1Qk";
+          options.desc = "Add cursor, move up";
+        }
+        {
+          mode = "n";
+          key = "<M-Down>";
+          action = "1Qj";
+          options.desc = "Add cursor, move down";
+        }
+        {
+          mode = "n";
+          key = "<C-n>";
+          action = "1Q*";
+          options.desc = "Add cursor, jump to next match of word";
+        }
       ];
   };
 }

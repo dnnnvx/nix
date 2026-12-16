@@ -58,6 +58,20 @@ Completion menu (blink.cmp): `C-n` / `C-p` select, `C-y` accept, `C-e` close, `C
 | `v` `V` `C-v` | visual select: characters, lines, block |
 | `gv`          | reselect the last selection             |
 
+## Multiple cursors
+
+Place cursors, then edit as usual: inserts and normal commands happen at every cursor,
+and `u` undoes them all at once.
+
+| Keys            | Does                                               |
+| --------------- | -------------------------------------------------- |
+| `⌥↑` `⌥↓`       | add a cursor here, move up / down                  |
+| `C-n`           | add a cursor here, jump to the next match of word  |
+| `zq*`           | a cursor on every match of the word                |
+| `V` … `Q`       | a cursor on each selected line                     |
+| `Q`             | toggle a cursor at this spot                       |
+| `C-l`           | clear all cursors (`gQ` brings them back)          |
+
 ## Search and replace
 
 | Keys            | Does                                             |
