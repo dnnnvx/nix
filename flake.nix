@@ -35,7 +35,7 @@
 
     # Kubernetes TUI (<leader>k in nvim); nixpkgs lags upstream, so pinned to a tag
     lfk = {
-      url = "github:janosmiko/lfk/v0.19.24";
+      url = "github:janosmiko/lfk/v0.19.26";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
