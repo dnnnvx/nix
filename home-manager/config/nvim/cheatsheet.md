@@ -119,7 +119,7 @@ the timeout before acting: use `cl` instead.
 | `<leader>fb`    | open buffers                             |
 | `<leader>fr`    | recent files                             |
 | `<leader>e`     | mini.files explorer, on the current file |
-| `<leader>t`     | Snacks file tree sidebar                 |
+| `<leader>y`     | yazi float; Enter opens files, q closes  |
 
 In a picker: type to filter, `C-n` / `C-p` move, `Enter` open, `Esc` close.
 

@@ -78,14 +78,11 @@ in
     ];
 
     plugins = {
-      # Fuzzy picker, file-tree sidebar and lazygit popup
+      # Fuzzy picker, lazygit popup and the float yazi runs in
       snacks = {
         enable = true;
         settings = {
           picker.enabled = true;
-          # Show dotfiles in the sidebar only; H toggles them, I toggles gitignored files
-          picker.sources.explorer.hidden = true;
-          explorer.enabled = true;
           lazygit.enabled = true;
           indent.enabled = true;
           notifier.enabled = true;
@@ -166,6 +163,8 @@ in
     };
     dependencies.claude-code.enable = false; # comes from Homebrew
 
+    extraFiles."lua/yazi_picker.lua".source = ../config/nvim/yazi_picker.lua;
+
     keymaps =
       let
         lua = key: action: desc: {
@@ -186,7 +185,7 @@ in
           "local p = vim.api.nvim_buf_get_name(0); MiniFiles.open(vim.uv.fs_stat(p) and p or nil)"
           "File explorer"
         )
-        (lua "<leader>t" "Snacks.explorer()" "File tree sidebar")
+        (lua "<leader>y" "require('yazi_picker').open()" "Yazi file picker")
         (lua "<leader>gg" "Snacks.lazygit()" "Lazygit")
         (lua "<leader>gd" "Snacks.picker.git_diff()" "Git diff hunks")
         (lua "<leader>k" "Snacks.terminal('lfk', { win = { position = 'float', width = 0.9, height = 0.9, border = 'rounded' } })" "Kubernetes (lfk)")
